@@ -1,240 +1,292 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dra. Meyriele Bezerra — Gestão do Consultório</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dra. Meyriele Bezerra — Gestão Odontológica</title>
+  <!-- Fontes editoriais -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#F7F6F2',
+            surface: '#FFFFFF',
+            hairline: '#E4E1D8',
+            charcoal: '#1A1A1A',
+            stone: '#6B6860',
+            gold: {
+              DEFAULT: '#B89648',
+              deep: '#9A7B32',
+              soft: '#F4EFE2',
+              border: '#DFD2B0'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="bg-porcelain text-charcoal min-h-screen">
 
-  <!-- TELA DE ABERTURA E LOGIN -->
-  <div id="intro-overlay" class="intro-overlay">
-    <div class="intro-container">
-      <div class="logo-stage">
-        <svg class="brand-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Dra. Meyriele Bezerra">
-          <defs>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#D4B872" />
-              <stop offset="50%" stop-color="#B89648" />
-              <stop offset="100%" stop-color="#8F712E" />
-            </linearGradient>
-          </defs>
-          <!-- Arco -->
-          <path class="draw-path path-arch" d="M 55 190 L 55 95 A 75 75 0 0 1 205 95 L 205 190 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round" />
-          <!-- Monograma M -->
-          <path class="draw-path path-m" d="M 80 158 L 80 96 C 80 86, 108 86, 108 102 L 108 158 M 108 104 C 108 86, 136 86, 136 102 L 136 158" fill="none" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round" />
-          <!-- Monograma B -->
-          <path class="draw-path path-b" d="M 136 92 L 158 92 C 174 92, 174 120, 154 122 C 178 122, 178 160, 154 160 L 136 160" fill="none" stroke="url(#goldGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       TELA DE ABERTURA E LOGIN
+       ========================================================= -->
+  <div id="intro-screen" class="fixed inset-0 z-50 bg-porcelain flex flex-col items-center justify-center px-4 py-8 overflow-y-auto">
+    <div class="w-full max-w-sm flex flex-col items-center">
+      <!-- Logo vetorial animada -->
+      <div class="w-36 h-40 mb-4 flex items-center justify-center">
+        <svg id="intro-svg" viewBox="0 0 180 200" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Dra. Meyriele Bezerra">
+          <path class="logo-draw" d="M 38 172 L 38 78 A 52 52 0 0 1 142 78 L 142 86" stroke="#B89648" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="logo-draw" d="M 142 122 L 142 172 L 38 172" stroke="#B89648" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="logo-draw" d="M 43 78 A 47 47 0 0 1 137 78" stroke="#D5BC7F" stroke-width="1" stroke-linecap="round"/>
+
+          <path class="logo-draw-delay-1" d="M 55 144 L 55 104 C 55 86 78 86 78 104 L 78 128 C 78 156 128 156 128 128 C 128 112 114 106 102 106" stroke="#B89648" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="logo-draw-delay-1" d="M 45 92 C 56 92 66 96 66 112 L 66 144" stroke="#B89648" stroke-width="3.6" stroke-linecap="round"/>
+          <path class="logo-draw-delay-1" d="M 92 94 L 92 140" stroke="#B89648" stroke-width="3.6" stroke-linecap="round"/>
+
+          <path class="logo-draw-delay-2" d="M 102 89 C 118 89 127 95 127 104 C 127 111 118 114 102 114" stroke="#B89648" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Borboleta -->
+          <g transform="translate(139, 103)">
+            <g class="butterfly-fly">
+              <g class="wing-top">
+                <path d="M -2 -2 C -12 -14 -2 -22 6 -12 C 10 -7 6 -2 -2 -2 Z" stroke="#B89648" stroke-width="2.1" fill="#F7F6F2" fill-opacity="0.35" stroke-linejoin="round"/>
+              </g>
+              <g class="wing-bottom">
+                <path d="M -1 0 C 8 -2 15 4 9 10 C 4 14 -2 7 -1 0 Z" stroke="#B89648" stroke-width="2.1" fill="#F7F6F2" fill-opacity="0.35" stroke-linejoin="round"/>
+              </g>
+              <circle cx="-1.5" cy="-1" r="1.2" fill="#9A7B32"/>
+            </g>
+          </g>
         </svg>
-
-        <!-- Borboleta separada para animar o voo até o canto do B -->
-        <div class="butterfly-flight" aria-hidden="true">
-          <svg class="butterfly-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 20 C 12 8, 2 10, 6 20 C 2 28, 12 32, 20 22 Z" fill="url(#goldGrad)" />
-            <path d="M20 20 C 28 8, 38 10, 34 20 C 38 28, 28 32, 20 22 Z" fill="url(#goldGrad)" />
-            <ellipse cx="20" cy="21" rx="1.4" ry="7" fill="#8F712E" />
-          </svg>
-        </div>
       </div>
 
-      <h1 class="intro-title">DRA. MEYRIELE BEZERRA</h1>
-      <p class="intro-subtitle">Odontologia &amp; Estética</p>
+      <div class="brand-reveal text-center mb-5">
+        <h1 class="font-serif text-[25px] tracking-[0.14em] text-gold-deep font-medium leading-tight">DRA. MEYRIELE</h1>
+        <p class="font-serif text-[21px] tracking-[0.2em] text-gold-deep leading-tight mt-0.5">BEZERRA</p>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-stone mt-1.5">Odontologia</p>
+      </div>
 
       <!-- Cartão de Login -->
-      <div id="login-card" class="login-card">
-        <p class="login-welcome">Bem-vinda de volta, Doutora.</p>
-        <form id="login-form">
-          <div class="form-group">
-            <label for="login-user">Usuário</label>
-            <input type="text" id="login-user" value="meyriele" autocomplete="username" required />
+      <div id="login-card" class="login-card-reveal w-full">
+        <div class="bg-surface border border-hairline p-6 rounded-[3px]">
+          <p class="font-serif text-[20px] text-charcoal mb-0.5">Bem-vinda, Dra. Meyriele.</p>
+          <p class="text-[13px] text-stone mb-5">Acesse o painel inicial do consultório.</p>
+
+          <form id="login-form" class="space-y-3.5">
+            <div>
+              <label for="login-user" class="block text-[11px] uppercase tracking-[0.12em] text-stone mb-1">Usuário</label>
+              <input id="login-user" type="text" value="meyriele" required
+                class="w-full px-3 py-2 text-[14px] bg-porcelain border border-hairline rounded-[2px] focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label for="login-pass" class="block text-[11px] uppercase tracking-[0.12em] text-stone mb-1">Senha</label>
+              <input id="login-pass" type="password" value="1234" required
+                class="w-full px-3 py-2 text-[14px] bg-porcelain border border-hairline rounded-[2px] focus:outline-none focus:border-gold">
+            </div>
+
+            <p id="login-error" class="hidden text-[12px] text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-[2px]">
+              Usuário ou senha incorretos.
+            </p>
+
+            <button type="submit" class="w-full py-2.5 bg-charcoal text-surface text-[12.5px] uppercase tracking-[0.08em] rounded-[2px] hover:bg-gold-deep transition-colors cursor-pointer">
+              Entrar
+            </button>
+          </form>
+
+          <div class="mt-4 pt-3 border-t border-hairline flex items-center justify-between text-[11px] text-stone">
+            <span>Acesso: <strong class="text-charcoal font-medium">meyriele</strong> / <strong class="text-charcoal font-medium">1234</strong></span>
+            <button type="button" id="replay-intro" class="text-gold-deep hover:underline cursor-pointer">Rever</button>
           </div>
-          <div class="form-group">
-            <label for="login-pass">Senha</label>
-            <input type="password" id="login-pass" placeholder="Digite sua senha" autocomplete="current-password" required />
-          </div>
-          <p id="login-error" class="login-error hidden">Usuário ou senha incorretos. Use <strong>meyriele</strong> / <strong>1234</strong>.</p>
-          <button type="submit" class="btn-primary full-width">Entrar no Consultório</button>
-        </form>
-        <p class="login-hint">Acesso demonstração: <code>meyriele</code> / <code>1234</code></p>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL -->
-  <div id="app" class="app hidden">
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="sidebar-monogram">MB</div>
-        <div>
-          <div class="sidebar-name">Dra. Meyriele</div>
-          <div class="sidebar-role">Consultório</div>
-        </div>
+  <!-- =========================================================
+       PAINEL PRINCIPAL (MVP - 4 ABAS)
+       ========================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col md:flex-row">
+
+    <!-- Topo mobile -->
+    <header class="md:hidden bg-surface border-b border-hairline px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div id="mobile-logo" class="w-7 h-8"></div>
+        <span class="font-serif text-[17px] text-charcoal tracking-[0.04em]">Dra. Meyriele Bezerra</span>
+      </div>
+      <button id="mobile-menu-btn" class="p-2 border border-hairline rounded-[2px]" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Barra lateral desktop -->
+    <aside class="hidden md:flex md:flex-col md:w-60 md:fixed md:inset-y-0 bg-surface border-r border-hairline z-30">
+      <div class="px-5 py-6 border-b border-hairline flex flex-col items-center text-center">
+        <div id="sidebar-logo" class="w-12 h-14 mb-2"></div>
+        <h2 class="font-serif text-[17px] tracking-[0.08em] text-charcoal leading-tight">DRA. MEYRIELE</h2>
+        <p class="font-serif text-[14px] tracking-[0.14em] text-gold-deep leading-tight">BEZERRA</p>
       </div>
 
-      <nav class="nav">
-        <button class="nav-item active" data-view="inicio">Início</button>
-        <button class="nav-item" data-view="pacientes">Pacientes</button>
-        <button class="nav-item" data-view="agenda">Agenda</button>
-        <button class="nav-item" data-view="procedimentos">Procedimentos</button>
+      <nav class="flex-1 py-4 space-y-0.5">
+        <button data-tab="inicio" class="nav-btn active w-full text-left px-5 py-3 text-[13.5px] text-stone cursor-pointer">Início</button>
+        <button data-tab="pacientes" class="nav-btn w-full text-left px-5 py-3 text-[13.5px] text-stone cursor-pointer">Pacientes</button>
+        <button data-tab="agenda" class="nav-btn w-full text-left px-5 py-3 text-[13.5px] text-stone cursor-pointer">Agenda</button>
+        <button data-tab="procedimentos" class="nav-btn w-full text-left px-5 py-3 text-[13.5px] text-stone cursor-pointer">Procedimentos</button>
       </nav>
 
-      <div class="sidebar-footer">
-        <button id="btn-logout" class="btn-ghost full-width">Sair</button>
+      <div class="px-5 py-4 border-t border-hairline flex items-center justify-between text-[12px] text-stone">
+        <span>Prévia Inicial</span>
+        <button id="logout-btn" class="text-gold-deep hover:underline cursor-pointer">Sair</button>
       </div>
     </aside>
 
-    <main class="main">
-      <!-- ABA: INÍCIO -->
-      <section id="view-inicio" class="view active">
-        <header class="page-header">
+    <!-- Menu mobile -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-50 md:hidden">
+      <div id="mobile-drawer-bg" class="absolute inset-0 bg-black/30"></div>
+      <div class="relative bg-surface w-60 h-full border-r border-hairline flex flex-col">
+        <div class="px-5 py-4 border-b border-hairline flex items-center justify-between">
+          <span class="font-serif text-[18px]">Menu</span>
+          <button id="mobile-drawer-close" class="text-stone">Fechar</button>
+        </div>
+        <nav class="flex-1 py-2">
+          <button data-tab="inicio" class="nav-btn active w-full text-left px-5 py-3 text-[14px] text-stone">Início</button>
+          <button data-tab="pacientes" class="nav-btn w-full text-left px-5 py-3 text-[14px] text-stone">Pacientes</button>
+          <button data-tab="agenda" class="nav-btn w-full text-left px-5 py-3 text-[14px] text-stone">Agenda</button>
+          <button data-tab="procedimentos" class="nav-btn w-full text-left px-5 py-3 text-[14px] text-stone">Procedimentos</button>
+        </nav>
+        <div class="p-5 border-t border-hairline">
+          <button id="mobile-logout-btn" class="text-[13px] text-gold-deep">Sair</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 md:ml-60 px-5 sm:px-8 py-8 max-w-5xl w-full">
+
+      <!-- ABA 1: INÍCIO -->
+      <section id="tab-inicio" class="tab-section space-y-6">
+        <header class="border-b border-hairline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h2>Bom dia, Dra. Meyriele</h2>
-            <p class="muted">Resumo rápido da sua clínica hoje.</p>
+            <p id="today-label" class="text-[11px] uppercase tracking-[0.16em] text-gold-deep mb-1"></p>
+            <h1 class="font-serif text-[32px] text-charcoal font-normal leading-tight">Olá, Dra. Meyriele</h1>
           </div>
-          <button class="btn-primary" onclick="openNewAppointmentModal()">+ Novo Agendamento</button>
+          <div class="flex gap-2">
+            <button onclick="openAptModal()" class="px-4 py-2 bg-charcoal text-surface text-[12px] uppercase tracking-[0.06em] rounded-[2px] hover:bg-gold-deep cursor-pointer">+ Agendar</button>
+            <button onclick="openPatientModal()" class="px-4 py-2 bg-surface border border-hairline text-charcoal text-[12px] uppercase tracking-[0.06em] rounded-[2px] hover:border-gold cursor-pointer">+ Novo Paciente</button>
+          </div>
         </header>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Pacientes cadastrados</span>
-            <strong class="stat-value" id="stat-patients">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Atendimentos agendados</span>
-            <strong class="stat-value" id="stat-appointments">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Previsão do mês</span>
-            <strong class="stat-value" id="stat-revenue">R$ 0,00</strong>
-          </div>
-        </div>
+        <!-- 3 Cards de Resumo -->
+        <div id="kpi-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>Próximos atendimentos</h3>
-            <button class="btn-link" onclick="switchView('agenda')">Ver agenda completa</button>
+        <!-- Próximos Atendimentos -->
+        <div class="bg-surface border border-hairline rounded-[3px]">
+          <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between">
+            <h2 class="font-serif text-[21px] text-charcoal">Próximos Atendimentos</h2>
+            <button onclick="switchTab('agenda')" class="text-[12px] text-gold-deep hover:underline cursor-pointer">Ver agenda</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Data / Hora</th>
-                  <th>Paciente</th>
-                  <th>Procedimento</th>
-                  <th>Valor</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="home-appointments-body"></tbody>
-            </table>
-          </div>
+          <div id="home-upcoming-list" class="divide-y divide-hairline"></div>
         </div>
       </section>
 
-      <!-- ABA: PACIENTES -->
-      <section id="view-pacientes" class="view">
-        <header class="page-header">
+      <!-- ABA 2: PACIENTES -->
+      <section id="tab-pacientes" class="tab-section hidden space-y-5">
+        <header class="border-b border-hairline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h2>Pacientes</h2>
-            <p class="muted">Cadastro simples e contato direto pelo WhatsApp.</p>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold-deep mb-1">Cadastro</p>
+            <h1 class="font-serif text-[30px] text-charcoal font-normal leading-tight">Pacientes</h1>
           </div>
-          <button class="btn-primary" onclick="openNewPatientModal()">+ Novo Paciente</button>
+          <button onclick="openPatientModal()" class="px-4 py-2 bg-charcoal text-surface text-[12px] uppercase tracking-[0.06em] rounded-[2px] hover:bg-gold-deep cursor-pointer">+ Novo Paciente</button>
         </header>
 
-        <div class="card">
-          <div class="toolbar">
-            <input type="text" id="search-patient" class="search-input" placeholder="Buscar por nome ou telefone..." />
+        <div class="bg-surface border border-hairline rounded-[3px] p-3">
+          <input id="patient-search" type="text" placeholder="Buscar paciente por nome ou telefone..."
+            class="w-full px-3 py-2 text-[13.5px] bg-porcelain border border-hairline rounded-[2px] focus:outline-none focus:border-gold">
+        </div>
+
+        <div id="patients-list" class="bg-surface border border-hairline rounded-[3px] divide-y divide-hairline"></div>
+      </section>
+
+      <!-- ABA 3: AGENDA -->
+      <section id="tab-agenda" class="tab-section hidden space-y-5">
+        <header class="border-b border-hairline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold-deep mb-1">Atendimentos</p>
+            <h1 class="font-serif text-[30px] text-charcoal font-normal leading-tight">Agenda</h1>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nome</th>
-                  <th>WhatsApp</th>
-                  <th>Observações</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="patients-body"></tbody>
-            </table>
-          </div>
+          <button onclick="openAptModal()" class="px-4 py-2 bg-charcoal text-surface text-[12px] uppercase tracking-[0.06em] rounded-[2px] hover:bg-gold-deep cursor-pointer">+ Agendar</button>
+        </header>
+
+        <div class="bg-surface border border-hairline rounded-[3px] overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-porcelain/60 text-[11px] uppercase tracking-[0.1em] text-stone">
+                <th class="px-5 py-3 font-medium">Data / Hora</th>
+                <th class="px-5 py-3 font-medium">Paciente</th>
+                <th class="px-5 py-3 font-medium">Procedimento</th>
+                <th class="px-5 py-3 font-medium">Valor</th>
+                <th class="px-5 py-3 font-medium text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="agenda-tbody" class="divide-y divide-hairline text-[13.5px]"></tbody>
+          </table>
         </div>
       </section>
 
-      <!-- ABA: AGENDA -->
-      <section id="view-agenda" class="view">
-        <header class="page-header">
+      <!-- ABA 4: PROCEDIMENTOS -->
+      <section id="tab-procedimentos" class="tab-section hidden space-y-5">
+        <header class="border-b border-hairline pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h2>Agenda</h2>
-            <p class="muted">Organize horários e envie confirmação pelo WhatsApp.</p>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-gold-deep mb-1">Tabela de Valores</p>
+            <h1 class="font-serif text-[30px] text-charcoal font-normal leading-tight">Procedimentos</h1>
           </div>
-          <button class="btn-primary" onclick="openNewAppointmentModal()">+ Agendar</button>
+          <button onclick="openProcModal()" class="px-4 py-2 bg-charcoal text-surface text-[12px] uppercase tracking-[0.06em] rounded-[2px] hover:bg-gold-deep cursor-pointer">+ Novo Procedimento</button>
         </header>
 
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Hora</th>
-                  <th>Paciente</th>
-                  <th>Procedimento</th>
-                  <th>Valor</th>
-                  <th>Status</th>
-                  <th>WhatsApp</th>
-                </tr>
-              </thead>
-              <tbody id="agenda-body"></tbody>
-            </table>
-          </div>
+        <div class="bg-surface border border-hairline rounded-[3px] overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-hairline bg-porcelain/60 text-[11px] uppercase tracking-[0.1em] text-stone">
+                <th class="px-5 py-3 font-medium">Procedimento</th>
+                <th class="px-5 py-3 font-medium">Valor Padrão</th>
+                <th class="px-5 py-3 font-medium text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="proc-tbody" class="divide-y divide-hairline text-[13.5px]"></tbody>
+          </table>
         </div>
       </section>
 
-      <!-- ABA: PROCEDIMENTOS -->
-      <section id="view-procedimentos" class="view">
-        <header class="page-header">
-          <div>
-            <h2>Procedimentos &amp; Valores</h2>
-            <p class="muted">Tabela base usada automaticamente na agenda.</p>
-          </div>
-          <button class="btn-primary" onclick="openNewProcedureModal()">+ Novo Procedimento</button>
-        </header>
-
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Procedimento</th>
-                  <th>Equipamento / Material</th>
-                  <th>Valor</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="procedures-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
     </main>
   </div>
 
   <!-- MODAL GENÉRICO -->
-  <div id="modal-overlay" class="modal-overlay hidden">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modal-title">Novo registro</h3>
-        <button class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+  <div id="modal-wrap" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeModal()" class="absolute inset-0 bg-black/30"></div>
+    <div class="relative bg-surface border border-hairline rounded-[3px] w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-3.5 border-b border-hairline flex items-center justify-between">
+        <h3 id="modal-title" class="font-serif text-[22px] text-charcoal"></h3>
+        <button onclick="closeModal()" class="text-stone hover:text-charcoal cursor-pointer text-[13px]">Fechar</button>
       </div>
-      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-body" class="p-5"></div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
