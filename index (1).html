@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Meyriele Bezerra — Gestão do Consultório</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA DE ABERTURA E LOGIN -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-container">
+      <div class="logo-stage">
+        <svg class="brand-svg" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Dra. Meyriele Bezerra">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4B872" />
+              <stop offset="50%" stop-color="#B89648" />
+              <stop offset="100%" stop-color="#8F712E" />
+            </linearGradient>
+          </defs>
+          <!-- Arco -->
+          <path class="draw-path path-arch" d="M 55 190 L 55 95 A 75 75 0 0 1 205 95 L 205 190 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linejoin="round" />
+          <!-- Monograma M -->
+          <path class="draw-path path-m" d="M 80 158 L 80 96 C 80 86, 108 86, 108 102 L 108 158 M 108 104 C 108 86, 136 86, 136 102 L 136 158" fill="none" stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round" />
+          <!-- Monograma B -->
+          <path class="draw-path path-b" d="M 136 92 L 158 92 C 174 92, 174 120, 154 122 C 178 122, 178 160, 154 160 L 136 160" fill="none" stroke="url(#goldGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Borboleta separada para animar o voo até o canto do B -->
+        <div class="butterfly-flight" aria-hidden="true">
+          <svg class="butterfly-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 20 C 12 8, 2 10, 6 20 C 2 28, 12 32, 20 22 Z" fill="url(#goldGrad)" />
+            <path d="M20 20 C 28 8, 38 10, 34 20 C 38 28, 28 32, 20 22 Z" fill="url(#goldGrad)" />
+            <ellipse cx="20" cy="21" rx="1.4" ry="7" fill="#8F712E" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="intro-title">DRA. MEYRIELE BEZERRA</h1>
+      <p class="intro-subtitle">Odontologia &amp; Estética</p>
+
+      <!-- Cartão de Login -->
+      <div id="login-card" class="login-card">
+        <p class="login-welcome">Bem-vinda de volta, Doutora.</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-user">Usuário</label>
+            <input type="text" id="login-user" value="meyriele" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="login-pass">Senha</label>
+            <input type="password" id="login-pass" placeholder="Digite sua senha" autocomplete="current-password" required />
+          </div>
+          <p id="login-error" class="login-error hidden">Usuário ou senha incorretos. Use <strong>meyriele</strong> / <strong>1234</strong>.</p>
+          <button type="submit" class="btn-primary full-width">Entrar no Consultório</button>
+        </form>
+        <p class="login-hint">Acesso demonstração: <code>meyriele</code> / <code>1234</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-monogram">MB</div>
+        <div>
+          <div class="sidebar-name">Dra. Meyriele</div>
+          <div class="sidebar-role">Consultório</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="inicio">Início</button>
+        <button class="nav-item" data-view="pacientes">Pacientes</button>
+        <button class="nav-item" data-view="agenda">Agenda</button>
+        <button class="nav-item" data-view="procedimentos">Procedimentos</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn-ghost full-width">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ABA: INÍCIO -->
+      <section id="view-inicio" class="view active">
+        <header class="page-header">
+          <div>
+            <h2>Bom dia, Dra. Meyriele</h2>
+            <p class="muted">Resumo rápido da sua clínica hoje.</p>
+          </div>
+          <button class="btn-primary" onclick="openNewAppointmentModal()">+ Novo Agendamento</button>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Pacientes cadastrados</span>
+            <strong class="stat-value" id="stat-patients">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Atendimentos agendados</span>
+            <strong class="stat-value" id="stat-appointments">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Previsão do mês</span>
+            <strong class="stat-value" id="stat-revenue">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Próximos atendimentos</h3>
+            <button class="btn-link" onclick="switchView('agenda')">Ver agenda completa</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Paciente</th>
+                  <th>Procedimento</th>
+                  <th>Valor</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="home-appointments-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: PACIENTES -->
+      <section id="view-pacientes" class="view">
+        <header class="page-header">
+          <div>
+            <h2>Pacientes</h2>
+            <p class="muted">Cadastro simples e contato direto pelo WhatsApp.</p>
+          </div>
+          <button class="btn-primary" onclick="openNewPatientModal()">+ Novo Paciente</button>
+        </header>
+
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="search-patient" class="search-input" placeholder="Buscar por nome ou telefone..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>WhatsApp</th>
+                  <th>Observações</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="patients-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: AGENDA -->
+      <section id="view-agenda" class="view">
+        <header class="page-header">
+          <div>
+            <h2>Agenda</h2>
+            <p class="muted">Organize horários e envie confirmação pelo WhatsApp.</p>
+          </div>
+          <button class="btn-primary" onclick="openNewAppointmentModal()">+ Agendar</button>
+        </header>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Hora</th>
+                  <th>Paciente</th>
+                  <th>Procedimento</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th>WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody id="agenda-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: PROCEDIMENTOS -->
+      <section id="view-procedimentos" class="view">
+        <header class="page-header">
+          <div>
+            <h2>Procedimentos &amp; Valores</h2>
+            <p class="muted">Tabela base usada automaticamente na agenda.</p>
+          </div>
+          <button class="btn-primary" onclick="openNewProcedureModal()">+ Novo Procedimento</button>
+        </header>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Procedimento</th>
+                  <th>Equipamento / Material</th>
+                  <th>Valor</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="procedures-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Novo registro</h3>
+        <button class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
